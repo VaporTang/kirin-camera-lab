@@ -1,0 +1,14 @@
+id,name,type,namespace,request,session,result,static_present,seen_filtered
+0x80000010,hwAeRegions,int32,com.huawei.capture.metadata,1,0,1,0,0
+0x8000002e,imagePostProcessMode,byte,com.huawei.capture.metadata,0,0,0,0,0
+0x80000046,quadraRemosaicHdMode,byte,com.huawei.capture.metadata,0,0,0,0,0
+0x8000004b,dualSensorMode,byte,com.huawei.capture.metadata,0,0,0,0,0
+0x8000004c,multiCameraMask,byte,com.huawei.capture.metadata,0,0,0,0,1
+0x8000004e,multiCameraManualMask,byte,com.huawei.capture.metadata,0,0,0,0,0
+0x8000012d,professionalMode,byte,com.huawei.capture.metadata,0,0,0,0,0
+0x8000018b,rawStreamSize,int32,com.huawei.capture.metadata,0,0,0,0,0
+0x800001a9,multiCameraMode,int32,com.huawei.capture.metadata,0,0,0,0,1
+0x8000026f,colorMode,byte,com.huawei.capture.metadata,0,0,0,0,0
+0x8000029f,cameraSessionSceneMode,int32,com.huawei.capture.metadata,1,1,0,0,0
+0x800101f7,hwCaptureRawFormat,byte,com.huawei.device.capabilities,0,0,0,1,0
+0x800101f8,hwCaptureRawStreamConfigurations,int32,com.huawei.device.capabilities,0,0,0,1,0

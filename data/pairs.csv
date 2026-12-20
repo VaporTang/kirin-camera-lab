@@ -1,0 +1,3 @@
+trial,iso,exposure_ns,color_width,color_height,color_stride,mono_width,mono_height,mono_stride,mono_delta_ns,logical_delta_ns,physical3_delta_ns
+A,392,40000000,7296,5472,14592,5120,3840,10240,0,0,0
+B,346,40000000,7296,5472,14592,5120,3840,10240,0,0,0

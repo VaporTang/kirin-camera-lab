@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.kirincamera.dualraw">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="33"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <application android:label="Kirin · Dual RAW" android:debuggable="true" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity android:name=".DualRaw" android:screenOrientation="portrait" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

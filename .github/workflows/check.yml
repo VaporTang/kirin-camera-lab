@@ -1,0 +1,19 @@
+name: Offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check sources, metadata and simulated transitions
+        run: |
+          bash -n build.sh
+          bash -n smartae/smartae.sh
+          sh -n smartae/device.sh
+          python3 -m unittest discover -s tests -v
+          python3 tools/export.py
