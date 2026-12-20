@@ -46,7 +46,7 @@ adb install -r out/dualraw.apk
 
 仅建议在已验证的机型上试验。对准有纹理且不涉及隐私的场景。打开 Kirin · Dual RAW，授权相机后再点一次，保持前台。默认不存图。成功需要两张布局正确的原片和两个结果时间戳，四路均一致。实验可能中断相机服务。失败时请不要自动循环重试。
 
-**私下导出。** 主动勾选后会在应用私有目录保存约 114 MiB，要求至少剩余 160 MiB。此 APK 开启调试，允许已授权电脑使用 run-as，请保护 USB 访问权限。已有样本时拒绝覆盖。下例用被忽略的 private/ 目录，若已存在则退出。
+**私下导出。** 主动勾选后会在应用专用外部目录保存约 114 MiB，要求至少剩余 160 MiB。发布包关闭了调试。已授权的 ADB 主机在本次系统上可以读取该目录，请保护 USB 访问权限。已有样本时拒绝覆盖。下例使用被忽略的 private/ 目录，若已存在则退出。
 
 ```sh
 (
@@ -54,7 +54,7 @@ adb install -r out/dualraw.apk
   umask 077
   mkdir private
   for name in color.raw mono.raw; do
-    adb exec-out run-as lab.kirincamera.dualraw cat "files/pair/$name" > "private/$name"
+    adb exec-out cat "/sdcard/Android/data/lab.kirincamera.dualraw/files/pair/$name" > "private/$name"
   done
   python3 tools/check_pair.py private
 )

@@ -35,7 +35,7 @@ public class DualRaw extends Activity {
     title.setTextColor(0xffadf7cf);
     panel.addView(title);
     save = new CheckBox(this);
-    save.setText("Save private RAW pair (~114 MiB) / 保存原片");
+    save.setText("Save RAW to app folder (~114 MiB) / 保存原片");
     save.setSaveEnabled(false);
     panel.addView(save);
     run = new Button(this);
@@ -109,7 +109,11 @@ public class DualRaw extends Activity {
           return;
         }
         if (persist) {
-          File root = getFilesDir();
+          File root = getExternalFilesDir(null);
+          if (root == null) {
+            finish("Storage unavailable / 存储不可用");
+            return;
+          }
           if (root.getUsableSpace() < 160L * 1024 * 1024 || new File(root, "pair").exists()) {
             finish("Export and clear previous pair or free space / 请先导出并清理");
             return;
@@ -295,7 +299,7 @@ public class DualRaw extends Activity {
         return;
       }
       if (persist) {
-        File target = new File(getFilesDir(), "pair");
+        File target = new File(work.getParentFile(), "pair");
         if (target.exists() || !work.renameTo(target)) {
           finish("Save failed");
           return;

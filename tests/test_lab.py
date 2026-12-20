@@ -68,7 +68,7 @@ class PublicData(unittest.TestCase):
                              ["android.permission." + perm])
             self.assertEqual(xml.find("application").get(key + "allowBackup"), "false")
             self.assertEqual(xml.find("application").get(key + "debuggable", "false"),
-                             "true" if app == "dualraw" else "false")
+                             "false")
 
 
 class MountSimulation(unittest.TestCase):

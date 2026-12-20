@@ -46,7 +46,7 @@ adb install -r out/dualraw.apk
 
 Use only the tested device family. Point at a non-sensitive, textured scene. Open Kirin · Dual RAW. Grant camera access, then tap again. Stay in the foreground. Storage is off by default. A matching result requires two full buffers and two matching result timestamps. This test can disrupt the camera service. A failure is a result. Avoid retry loops.
 
-**Private export.** The optional checkbox stores around 114 MiB in app-private storage. At least 160 MiB must be free. The APK is debuggable to allow run-as on an authorized host. Protect USB access. An existing pair is never intentionally replaced. Use an empty local folder outside the public source archive. The following example uses the ignored private/ folder and refuses to overwrite it.
+**Private export.** Opting in stores about 114 MiB in app-specific external storage. Keep at least 160 MiB free. Release APKs are not debuggable. Authorized ADB hosts on the tested ROM can access this location. Protect USB access. Existing pairs are not overwritten. This example refuses to overwrite an existing private/ folder.
 
 ```sh
 (
@@ -54,7 +54,7 @@ Use only the tested device family. Point at a non-sensitive, textured scene. Ope
   umask 077
   mkdir private
   for name in color.raw mono.raw; do
-    adb exec-out run-as lab.kirincamera.dualraw cat "files/pair/$name" > "private/$name"
+    adb exec-out cat "/sdcard/Android/data/lab.kirincamera.dualraw/files/pair/$name" > "private/$name"
   done
   python3 tools/check_pair.py private
 )

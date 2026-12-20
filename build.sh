@@ -10,10 +10,23 @@ umask 077
 mkdir -p out
 tmp=$(mktemp -d out/build.XXXXXX)
 trap 'rm -r "$tmp"' EXIT
-key=out/local-debug.jks
-if [[ ! -f "$key" ]]; then
-    keytool -genkeypair -keystore "$key" -storepass android -keypass android \
-        -alias debug -keyalg RSA -validity 3650 -dname CN=LocalDebug
+dest=out
+if [[ "${1:-}" == release ]]; then
+    dest=out/release
+    mkdir -p "$dest"
+    key=${KCL_KEY:?Set KCL_KEY to a dedicated signing keystore}
+    pass="file:${KCL_PASS_FILE:?Set KCL_PASS_FILE to a protected file}"
+    test -s "$key" && test -s "$KCL_PASS_FILE" || exit 1
+elif [[ $# == 0 ]]; then
+    key=out/local-debug.jks
+    pass=pass:android
+    if [[ ! -f "$key" ]]; then
+        keytool -genkeypair -keystore "$key" -storepass android -keypass android \
+            -alias debug -keyalg RSA -validity 3650 -dname CN=LocalDebug
+    fi
+else
+    echo "Usage: bash build.sh [release]" >&2
+    exit 2
 fi
 for app in probe dualraw smartae; do
     stage="$tmp/$app"
@@ -26,7 +39,7 @@ for app in probe dualraw smartae; do
     d8 --min-api 30 --lib "$jar" --output "$stage" "$stage/classes/lab/kirincamera/$app/"*.class
     (cd "$stage" && zip -q base.apk classes.dex)
     zipalign -f 4 "$stage/base.apk" "$stage/aligned.apk"
-    apksigner sign --ks "$key" --ks-pass pass:android --out "out/$app.apk" "$stage/aligned.apk"
-    apksigner verify "out/$app.apk"
-    echo "Verified out/$app.apk"
+    apksigner sign --ks "$key" --ks-pass "$pass" --out "$dest/$app.apk" "$stage/aligned.apk"
+    apksigner verify "$dest/$app.apk"
+    echo "Verified $dest/$app.apk"
 done

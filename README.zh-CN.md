@@ -4,13 +4,13 @@
 
 面向华为 P20 Pro 的 Camera2 研究工具集。我们分别验证相机服务能否持续工作、Camera2 声明哪些输出、哪些私有请求能改变处理流程，以及一次请求能否取得时间戳相同的两张 RAW。
 
-**适用范围**　历史实测来自一台 CLT-AL00，麒麟 970、LineageOS 20 GSI、Android 9 vendor、Linux 4.9.200 Miku Snow。整理后的源码已通过离线检查和 APK 构建，尚待重新上机验证。其他固件的行为未知。
+**适用范围**　P20 Pro CLT-AL00、麒麟 970、LineageOS 20 GSI、Android 9 vendor、Linux 4.9.200 Miku Snow。0.1.0 已在一台设备上测试手动修复、相机探测及双 RAW。开机自动应用未在此发布版重启验证。其他固件的行为未知。
 
 | 模块 | 用途 | 权限和存储 |
 | --- | --- | --- |
 | [Camera2 探测器](probe/Probe.java) | 枚举相机，试拍 YUV、JPEG 和黑白 RAW。长按后置 10M 测试部分私有请求 | 仅相机，不存图 |
 | [私有标签目录](data/vendor-tags.csv) | 13 个实验相关键、五类证据标记及[本地提取工具](tools/extract_tags.py) | 离线查询 |
-| [双 RAW](dualraw/DualRaw.java) | 7296 × 5472 彩色与 5120 × 3840 黑白，核对四路时间戳后可选保存 | 仅相机，调试构建 |
+| [双 RAW](dualraw/DualRaw.java) | 7296 × 5472 彩色与 5120 × 3840 黑白，核对四路时间戳后可选保存 | 仅相机，可选保存 |
 | [SmartAE 临时修复](smartae/device.sh) | 针对特定固件的 CameraDaemon 崩溃，提供可逆处理 | 独立可选组件，需要 Root |
 
 建议先从离线数据开始。[两次试验](data/pairs.csv)的时间戳差值均为零。没有证据表明原厂 ColorFusion 处理过这两组照片。试拍前请阅读[失败条件和证据边界](docs/RESEARCH.zh-CN.md)。
@@ -32,6 +32,10 @@ bash build.sh
 ```
 
 out/ 下会生成三个可分别安装的 APK，共用本地生成的调试签名和通用调试密码。请勿分享目录或签名密钥，尤其不要给来源不明的 APK 授予 Root。构建不会安装应用。最低要求 Android API 30。请按[设备操作](docs/DEVICE.zh-CN.md)只测试需要的组件。
+
+## 发布包
+
+[GitHub Releases](https://github.com/VaporTang/kirin-camera-lab/releases) 提供三个可独立安装的 APK和 SHA256SUMS。请先核对校验值和签名证书。三个应用使用同一专用发布签名。自行构建的调试签名不能覆盖发布版。发布构建请将 KCL_KEY 和 KCL_PASS_FILE 指向仓库外的独立密钥库和受保护密码文件，然后执行 `bash build.sh release`。切勿提交这些文件。
 
 ## 分享之前
 

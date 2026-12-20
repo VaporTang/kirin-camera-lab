@@ -33,7 +33,11 @@ esac
 if [ "$1" = apply ]; then
     [ "$(getprop ro.lineage.version)" = 20.0-20241118-UNOFFICIAL-arm64_bvS ] || fail "Unsupported ROM"
 fi
-dumpsys media.camera | grep -A1 '^Active Camera Clients:' | grep -q '^\[\]' ||
+# Consume the whole dump so the service cannot write into a closed pipe.
+dumpsys media.camera | awk '
+    /^Active Camera Clients:/ { if (getline > 0 && $0 == "[]") idle=1 }
+    END { exit !idle }
+' ||
     fail "Close camera apps. Cannot confirm idle service."
 old=$(pidof CameraDaemon) || fail "CameraDaemon unavailable"
 if [ "$1" = apply ]; then
@@ -59,7 +63,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
     sleep 1
     new=$(pidof CameraDaemon || true)
     if [ -n "$new" ] && [ "$old" != "$new" ] &&
-        dumpsys media.camera | grep -q '^Number of camera devices: 5$'; then
+        dumpsys media.camera | grep '^Number of camera devices: 5$' >/dev/null; then
         echo "SmartAE: $expected. Five cameras enumerated."
         exit 0
     fi
